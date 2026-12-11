@@ -1,0 +1,42 @@
+@startuml Flujo_Autenticacion_Y_Control_Sesion_Guia12
+title Guía de Aprendizaje 12 - Flujo de Autenticación y Control de Sesión (MVC PHP 8.x)
+autonumber
+
+actor "Usuario / Navegador" as User
+participant "index.php\n(Front Controller)" as Front
+participant "AuthController\n(Controlador)" as Auth
+participant "UsuarioModel\n(Modelo)" as Model
+database "Base de Datos\n(MySQL / PDO)" as DB
+participant "SessionGuard\n(Middleware)" as Guard
+
+group 1. Procesamiento de Credenciales (Login)
+    User -> Front : POST /index.php?action=validarLogin (email, password)
+    Front -> Auth : login()
+    Auth -> Model : obtenerPorEmail(string email)
+    Model -> DB : prepare("SELECT id, usuario, email, password, rol FROM usuarios WHERE email = :email LIMIT 1")
+    DB --> Model : PDOStatement
+    Model -> DB : execute([':email' => email])
+    DB --> Model : Resultado (Fila / false)
+    Model --> Auth : fetch() -> array datosUsuario / false
+
+    alt Usuario No Encontrado o Contraseña Inválida (password_verify == false)
+        Auth --> User : Redirect: index.php?action=login&error=invalid_credentials
+    else Autenticación Exitosa
+        Auth -> Guard : iniciarSesion()
+        Auth -> Auth : session_regenerate_id(true)
+        Auth -> Auth : $_SESSION['user_id'], $_SESSION['user_name'], $_SESSION['user_email'], $_SESSION['user_rol'], $_SESSION['is_logged'] = true
+        Auth --> User : Redirect: index.php?action=dashboard
+    end
+end
+
+group 2. Acceso a Vista Protegida (Dashboard)
+    User -> Front : GET /index.php?action=dashboard
+    Front -> Guard : proteger()
+    alt Sesión No Válida (empty($_SESSION['is_logged']))
+        Guard --> User : Redirect: index.php?action=login&error=unauthorized
+    else Sesión Activa y Válida
+        Guard --> Front : Acceso Permitido (True)
+        Front --> User : Renderizar Vista Dashboard (dashboard.php)
+    end
+end
+@enduml

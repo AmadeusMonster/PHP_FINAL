@@ -1,0 +1,21 @@
+INSTRUCCIONES DE DESPLIEGUE LOCAL (XAMPP / MySQL / PHP 8.x)
+============================================================
+Aprendiz: Juan Guerrero | Ficha: 3317878
+Guía de Aprendizaje 12: Lectura Puntual (READ), Autenticación de Usuarios y Control de Sesiones en MVC con PHP 8.x
+
+1. Copia la carpeta 'cursoPHP' completa dentro de la ruta raíz de tu servidor local:
+   C:\xampp\htdocs\
+2. Abre el Panel de Control de XAMPP e inicia los módulos 'Apache' y 'MySQL'.
+3. Importa la base de datos en phpMyAdmin (http://localhost/phpmyadmin):
+   - Ejecuta el archivo SQL: cursoPHP/guia03_login_mvc/sql/curso_php_mvc.sql
+   - Crea la base 'curso_php_mvc', la tabla 'usuarios' (con campo 'rol') y el usuario admin@sena.edu.co
+     (contraseña demo: Password Demo2026!).
+4. Accede desde el navegador o inicia el servidor embebido de PHP:
+   - URL Login:     http://localhost/cursoPHP/guia03_login_mvc/index.php?action=login
+   - URL Dashboard: http://localhost/cursoPHP/guia03_login_mvc/index.php?action=dashboard
+   - O desde terminal: cd cursoPHP/guia03_login_mvc && php -S localhost:8000
+
+5. Documento Word Incluido en este ZIP:
+   - Guia12_Read_Autenticacion_Sesiones_MVC_Documentacion_3317878.docx
+     Contiene las 3 preguntas de Reflexión Inicial (3.1), la Matriz de Diagnóstico Conceptual (3.2)
+     y la documentación del Reto Práctico de Control de Accesos por Rol (3.4).
