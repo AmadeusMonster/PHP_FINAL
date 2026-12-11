@@ -1,0 +1,19 @@
+INSTRUCCIONES DE DESPLIEGUE LOCAL (XAMPP - PHP 8.x)
+====================================================
+Aprendiz: Juan Guerrero | Ficha: 3317878
+Guía de Aprendizaje 02: Variables en PHP
+
+1. Copia la carpeta 'cursoPHP' completa dentro de la ruta raíz de tu servidor local:
+   C:\xampp\htdocs\
+2. Abre el Panel de Control de XAMPP e inicia el módulo 'Apache'.
+3. Verifica cada script desde tu navegador web en las siguientes URLs:
+   - Ejercicio 1 (Numérica):    http://localhost/cursoPHP/variablesPHP/variables01.php
+   - Ejercicio 2 (String):      http://localhost/cursoPHP/variablesPHP/variables02.php
+   - Ejercicio 3 (Booleana):    http://localhost/cursoPHP/variablesPHP/variables03.php
+   - Ejercicio 4 (Indexados):   http://localhost/cursoPHP/variablesPHP/variables04.php
+   - Ejercicio 5 (Objetos):     http://localhost/cursoPHP/variablesPHP/variables05.php
+   - Taller 3.4.1 (Servicios):  http://localhost/cursoPHP/variablesPHP/taller_servicios.php
+   - Reto 3.4.2 (Inventario):   http://localhost/cursoPHP/variablesPHP/reto_inventario.php
+
+Nota Técnica PSR-12:
+En archivos que contienen exclusivamente código PHP, la norma PSR-12 recomienda omitir la etiqueta de cierre '?>' al final del archivo para evitar la inyección accidental de espacios en blanco o saltos de línea en la salida HTTP. Asimismo, en 'reto_inventario.php' se corrigieron los errores de sintaxis presentes en las capturas de la guía (puntos de concatenación faltantes y llaves de cierre).

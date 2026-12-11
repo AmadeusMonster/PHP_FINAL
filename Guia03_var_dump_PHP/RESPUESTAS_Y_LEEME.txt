@@ -1,0 +1,59 @@
+GUÍA DE APRENDIZAJE 03 - FUNCIÓN var_dump() EN PHP
+Programa: Análisis y Desarrollo de Software
+Ficha: [Escribe aquí tu número de ficha]
+Aprendiz: [Escribe aquí tu nombre completo]
+
+1. REFLEXIÓN INICIAL
+
+Pregunta 1. ¿De qué manera los sistemas informáticos simulan la memoria RAM para la gestión dinámica de datos y la toma de decisiones en backend?
+Respuesta: Los sistemas utilizan espacios de memoria para almacenar temporalmente variables y estructuras de datos mientras se ejecuta un programa. PHP administra esa memoria y permite crear, consultar y modificar variables, arreglos y objetos. Con esos datos el backend puede validar condiciones, calcular valores y decidir qué procesos ejecutar.
+
+Pregunta 2. ¿Cómo deben organizarse en la memoria de PHP el cliente, los totales monetarios y la lista de artículos para evitar redundancia de código y errores sintácticos de tipo Parse Error?
+Respuesta: Se deben utilizar variables con nombres claros y estructuras adecuadas: datos del cliente en un arreglo asociativo u objeto, totales en variables numéricas y artículos en un arreglo indexado o una colección de arreglos asociativos. Se deben respetar las comas entre elementos, las comillas, los signos $, los corchetes y el punto y coma al finalizar las instrucciones.
+
+Pregunta 3. ¿Qué ventajas técnicas ofrece activar el tipado estricto (declare(strict_types=1);) y aplicar la inspección diagnóstica con var_dump() en desarrollos colaborativos de software?
+Respuesta: El tipado estricto ayuda a detectar incompatibilidades de tipos en argumentos y retornos de funciones, evitando conversiones implícitas no deseadas. var_dump() permite revisar el tipo y el valor real de una variable, arreglo u objeto. Ambas herramientas facilitan la depuración, las pruebas y el trabajo coordinado entre desarrolladores.
+
+2. EJERCICIOS DE APROPIACIÓN
+
+Ejercicio 1 - funciondump01.php:
+Se declara el entero $numero = 5. var_dump($numero) muestra int(5).
+
+Ejercicio 2 - funciondump02.php:
+Se declara la cadena $palabra = "palabra". var_dump($palabra) muestra string(7) "palabra".
+
+Ejercicio 3 - funciondump03.php:
+Se declara $boleana = true. echo permite mostrar una representación textual del booleano y var_dump($boleana) muestra bool(true).
+
+Ejercicio 4 - funciondump04.php:
+Se declara el arreglo indexado $colores. var_dump($colores) muestra dos elementos: índice 0 con "rojo" e índice 1 con "amarillo".
+
+Ejercicio 5 - funciondump05.php:
+Se crea el arreglo asociativo $verduras y el arreglo $frutas se convierte a objeto stdClass mediante (object). Los arreglos se consultan con corchetes y el objeto con ->. var_dump() inspecciona ambas estructuras.
+
+3. TALLER DE APLICACIÓN - taller_servicios.php
+
+Se modela la empresa Girardot Travel & Tours, su año de fundación y un servicio turístico mediante un arreglo asociativo. Luego se convierte a objeto, se muestran sus propiedades en HTML y se inspecciona con var_dump().
+
+4. RETO SENIOR - reto_inventario.php
+
+Se implementa un inventario con declare(strict_types=1), una función tipada para calcular el valor del stock, validación básica de tipos, conversión a stdClass, reporte HTML y auditoría con var_dump().
+
+CÁLCULO DEL RETO:
+15 unidades × $1.450.000,50 = $21.750.007,50 COP.
+
+5. ARCHIVOS Y EJECUCIÓN
+
+Archivos PHP incluidos:
+- funciondump01.php
+- funciondump02.php
+- funciondump03.php
+- funciondump04.php
+- funciondump05.php
+- taller_servicios.php
+- reto_inventario.php
+
+Para ejecutar: guarda la carpeta dentro de htdocs si usas XAMPP, inicia Apache y abre en el navegador:
+http://localhost/Guia03_var_dump_PHP/nombre_del_archivo.php
+
+Antes de entregar, reemplaza los datos del aprendiz y la ficha en este documento. Ejecuta cada archivo y toma las capturas de evidencia solicitadas por el instructor.

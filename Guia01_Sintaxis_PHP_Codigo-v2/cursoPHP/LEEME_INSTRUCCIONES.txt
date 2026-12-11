@@ -1,0 +1,10 @@
+INSTRUCCIONES DE DESPLIEGUE LOCAL (XAMPP)
+=========================================
+1. Copia la carpeta 'cursoPHP' completa dentro de la ruta raíz de tu servidor local:
+   C:\xampp\htdocs\
+2. Abre el Panel de Control de XAMPP e inicia el módulo 'Apache' (y 'MySQL' si lo requieres).
+3. Verifica cada script desde tu navegador web en las siguientes URLs:
+   - Práctica 2: http://localhost/cursoPHP/introduccionPHP/sintaxis01.php
+   - Práctica 3: http://localhost/cursoPHP/introduccionPHP/sintaxis02.php
+   - Práctica 4: http://localhost/cursoPHP/introduccionPHP/sintaxis03.php
+   - Transferencia: http://localhost/cursoPHP/introduccionPHP/sintaxis_integradora.php

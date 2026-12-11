@@ -1,0 +1,29 @@
+INSTRUCCIONES DE DESPLIEGUE LOCAL (XAMPP / MySQL / PHP 8.x)
+============================================================
+Aprendiz: Juan Guerrero | Ficha: 3317878
+Guía de Aprendizaje 08: Arquitectura Patrón Modelo-Vista-Controlador (MVC) y POO en PHP 8.x
+
+1. Copia la carpeta 'cursoPHP' completa dentro de la ruta raíz de tu servidor local:
+   C:\xampp\htdocs\
+2. Abre el Panel de Control de XAMPP e inicia los módulos 'Apache' y 'MySQL'.
+3. Importa la base de datos en phpMyAdmin (http://localhost/phpmyadmin):
+   - Ejecuta el archivo SQL: cursoPHP/mvcPHP/sql/sena_adso_db.sql
+   - Esto creará la base de datos 'sena_adso_db' con las tablas 'usuarios' (Ejercicio 3.3) y 'empresas_clientes' (Reto 3.4.2).
+4. Accede desde el navegador al Front Controller (/public/index.php):
+   - Reto 3.4.2 (Registro Empresas Girardot): http://localhost/cursoPHP/mvcPHP/public/index.php?route=empresas
+   - Ejercicio 3.3 (Consulta Usuarios MVC):    http://localhost/cursoPHP/mvcPHP/public/index.php?route=usuarios
+
+5. Estructura de Carpetas MVC Implementada (Numeral 3.4.1):
+   - /config/Database.php              -> Conexión PDO centralizada y segura.
+   - /controllers/UsuarioController.php -> Segundo filtro servidor (filter_var) para Ejercicio 3.3.1.
+   - /controllers/EmpresaController.php -> Segundo filtro servidor (filter_var) para Reto 3.4.2.
+   - /models/UsuarioModel.php           -> Consultas preparadas PDO (Ejercicio 3.3.2).
+   - /models/EmpresaModel.php           -> Persistencia PDO con manejo de PDOException (Reto 3.4.2).
+   - /views/formulario_busqueda.php     -> Primer filtro cliente JS (Ejercicio 3.3.3).
+   - /views/registro_empresa.php        -> Vista con validación JS y listado (Reto 3.4.2).
+   - /views/error.php                   -> Vista controlada de errores sin exponer trazas técnicas.
+   - /public/index.php                  -> Front Controller de entrada única.
+
+6. Documento Word Incluido en este ZIP:
+   - Guia08_Arquitectura_MVC_PHP_Documentacion_3317878.docx
+     Contiene el Diagnóstico Conceptual (3.2), las 3 preguntas de Reflexión Inicial (3.1) y las 4 preguntas de Afianzamiento (5.3).

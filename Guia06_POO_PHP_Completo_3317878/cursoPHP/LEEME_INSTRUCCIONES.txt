@@ -1,0 +1,21 @@
+INSTRUCCIONES DE DESPLIEGUE LOCAL (XAMPP / CLI - PHP 8.x)
+==========================================================
+Aprendiz: Juan Guerrero | Ficha: 3317878
+Guía de Aprendizaje 06: Programación Orientada a Objetos en PHP
+
+1. Copia la carpeta 'cursoPHP' completa dentro de la ruta raíz de tu servidor local:
+   C:\xampp\htdocs\
+2. Abre el Panel de Control de XAMPP e inicia el módulo 'Apache'.
+3. Verifica cada script desde tu navegador web en las siguientes URLs:
+   - Ejercicio 1 (Abstracción/Encapsulamiento): http://localhost/cursoPHP/pooPHP/usuario.php
+   - Ejercicio 2 (Herencia/Polimorfismo):        http://localhost/cursoPHP/pooPHP/empleado.php
+   - Ejercicio 3 (Destructor/Garbage Collector): http://localhost/cursoPHP/pooPHP/conexionBD.php
+   - Taller 3.4.1 (Sistema Bancario POO):        http://localhost/cursoPHP/pooPHP/sistema_bancario.php
+   - Reto 3.4.2 (Logs Múltiples / Interfaces):   http://localhost/cursoPHP/pooPHP/modulo_loggers.php
+
+4. Documento Word Incluido en este ZIP:
+   - Guia06_POO_PHP_Preguntas_Resueltas_3317878.docx (Contiene las preguntas de Reflexión Inicial 3.1 y Afianzamiento 5.2 resueltas).
+
+Correcciones Técnicas y Estándares PSR-12 Aplicados:
+- Se corrigieron errores de sintaxis en las ilustraciones del PDF: constructores escritos con un solo guion bajo '_construct' en lugar de '__construct', espacios en nombres de propiedades ('$horas Trabajadas'), comillas sin cerrar en '$emp2', operadores '=' y '.' omitidos, y método mágico '__destruct'.
+- Todos los scripts aplican declare(strict_types=1);, tipado estricto de propiedades/retornos, comentarios PHPDoc y omiten la etiqueta de cierre '?>' conforme a PSR-12.
