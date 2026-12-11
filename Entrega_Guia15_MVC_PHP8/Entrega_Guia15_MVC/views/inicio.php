@@ -1,0 +1,1 @@
+<h2>Inicio</h2><p>La vista se resuelve después de ejecutar RouterController.</p>

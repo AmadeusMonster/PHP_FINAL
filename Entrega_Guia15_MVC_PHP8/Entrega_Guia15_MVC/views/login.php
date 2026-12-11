@@ -1,0 +1,1 @@
+<h2>Acceso</h2><p>Conecte aquí el formulario y autenticación existentes.</p>

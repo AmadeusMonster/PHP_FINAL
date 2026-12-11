@@ -1,0 +1,4 @@
+CREATE DATABASE IF NOT EXISTS proyecto_mvc CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE proyecto_mvc;
+CREATE TABLE IF NOT EXISTS usuarios(id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,usuario VARCHAR(100) NOT NULL,email VARCHAR(150) NOT NULL UNIQUE,activo TINYINT(1) NOT NULL DEFAULT 1,fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+INSERT INTO usuarios(usuario,email) VALUES('Usuario de prueba','prueba@example.com');

@@ -1,0 +1,18 @@
+@startuml
+class Database { +conectar(): PDO }
+class ClienteModel { +obtenerTodos(): array }
+class CitaModel {
+ +registrar(d: array): bool
+ +listarConCliente(): array
+}
+class CitaController {
+ +clientes(): array
+ +registrar(): void
+ +listar(): array
+}
+Database <|-- ClienteModel
+Database <|-- CitaModel
+ClienteModel "1" -- "0..*" CitaModel : tiene
+CitaController ..> ClienteModel : usa para select
+CitaController ..> CitaModel : usa para CRUD
+@enduml

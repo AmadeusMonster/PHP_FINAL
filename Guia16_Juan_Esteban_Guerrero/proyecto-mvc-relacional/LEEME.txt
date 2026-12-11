@@ -1,0 +1,4 @@
+1. Copie la carpeta en htdocs (XAMPP) y encienda Apache y MySQL.
+2. Importe sql/guia16.sql en phpMyAdmin.
+3. Abra http://localhost/proyecto-mvc-relacional/
+Requiere PHP 8.0 o superior.

@@ -1,0 +1,1 @@
+<h2>Editar</h2><p>Integre aquí el formulario de edición anterior.</p>

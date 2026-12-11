@@ -1,0 +1,1 @@
+<h2>Usuarios</h2><p>Integre el listado real. El borrado lógico se delega a UsuarioController.</p>

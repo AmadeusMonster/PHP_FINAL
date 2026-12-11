@@ -1,0 +1,1 @@
+<h2>Registro</h2><p>Vista para integrar el registro existente.</p>
