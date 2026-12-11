@@ -1,0 +1,22 @@
+INSTRUCCIONES DE DESPLIEGUE LOCAL (XAMPP / MySQL / PHP 8.x)
+============================================================
+Aprendiz: Juan Guerrero | Ficha: 3317878
+Guía de Aprendizaje 11: Persistencia de Datos - Operación CREATE y Procesamiento POST en MVC con PHP 8.x
+
+1. Copia la carpeta 'cursoPHP' completa dentro de la ruta raíz de tu servidor local:
+   C:\xampp\htdocs\
+2. Abre el Panel de Control de XAMPP e inicia los módulos 'Apache' y 'MySQL'.
+3. Importa la base de datos en phpMyAdmin (http://localhost/phpmyadmin):
+   - Ejecuta el archivo SQL: cursoPHP/proyecto_mvc_create/sql/database.sql
+   - Crea la base 'cursophp_adso' y las tablas 'usuarios' (3.3.3) y 'clientes_girardot' (Reto 3.4).
+4. Accede desde el navegador o inicia el servidor embebido de PHP:
+   - URL: http://localhost/cursoPHP/proyecto_mvc_create/index.php?action=registro
+   - O desde terminal: cd cursoPHP/proyecto_mvc_create && php -S localhost:8000
+5. Prueba el flujo CREATE + password_hash() + PRG:
+   - Envía el formulario POST, verifica la redirección a index.php?action=ok y revisa en phpMyAdmin
+     que el campo 'password' inicie por '$2y$' o '$argon2id$'.
+
+6. Documento Word Incluido en este ZIP:
+   - Guia11_Persistencia_CREATE_POST_MVC_Documentacion_3317878.docx
+     Contiene las 3 preguntas de Reflexión Inicial (3.1), la Matriz de Diagnóstico Técnico (3.2)
+     y la documentación del Reto Práctico ADSO (3.4).

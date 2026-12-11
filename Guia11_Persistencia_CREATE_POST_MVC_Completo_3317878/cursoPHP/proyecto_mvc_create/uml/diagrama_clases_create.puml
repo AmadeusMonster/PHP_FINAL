@@ -1,0 +1,51 @@
+@startuml Diagrama_Clases_Persistencia_Create_Guia11
+title Guía de Aprendizaje 11 - Diagrama de Clases (Operación CREATE y POST en MVC)
+skinparam packageStyle rectangle
+
+package "Config & Database" {
+    class Database {
+        + {static} getDsn(host : string, dbName : string, charset : string) : string
+        + {static} getOptions() : array
+    }
+    class Conexion {
+        - host : string
+        - dbName : string
+        - user : string
+        - password : string
+        - charset : string
+        # conectar() : ?PDO
+    }
+}
+
+package "Models" {
+    class Enlaces {
+        + {static} obtenerRutaModulo(enlace : string) : string
+    }
+    class UsuarioModel {
+        + {static} registrarUsuarioModel(tabla : string, datos : array) : bool
+        + {static} registrarClienteModel(datos : array) : bool
+    }
+}
+
+package "Controllers" {
+    class FormularioController {
+        + cargarPlantilla() : void
+        + traerPaginaController() : void
+        + {static} registrarUsuarioController() : void
+    }
+}
+
+package "Views" {
+    artifact "template.php" as Template
+    artifact "registro.php" as Registro
+    artifact "ok.php" as OkView
+}
+
+UsuarioModel --|> Conexion : hereda (extends)
+FormularioController ..> UsuarioModel : invoca registrarUsuarioModel()
+FormularioController ..> Enlaces : invoca obtenerRutaModulo()
+FormularioController ..> Template : incluye layout base
+Template ..> Registro : renderiza formulario POST
+Registro ..> FormularioController : ejecuta registrarUsuarioController()
+FormularioController ..> OkView : redirige vía PRG (index.php?action=ok)
+@enduml
