@@ -1,0 +1,57 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Profesional {
+  +id: bigint
+  +nombre: string
+  +documento: string
+  +telefono: string
+  +correo: string
+  +especialidad: string
+  +estado: enum
+  +crear()
+  +actualizar()
+  +eliminar()
+}
+class Servicio {
+  +id: bigint
+  +nombre: string
+  +descripcion: text
+  +duracionMinima: int
+  +duracionMaxima: int
+  +estado: enum
+}
+class ProfesionalServicio {
+  +profesional_id: bigint
+  +servicio_id: bigint
+  +asignado_en: timestamp
+}
+class ProfesionalController {
+  +index()
+  +guardar()
+  +eliminar()
+}
+class ProfesionalModel {
+  +listar()
+  +obtener(id)
+  +crear(datos, servicios)
+  +actualizar(id, datos, servicios)
+  +sincronizarServicios(id, servicios)
+  +eliminar(id)
+}
+class ServicioModel {
+  +listarActivos()
+  +serviciosDeProfesional(id)
+  +listarAsignaciones()
+}
+Profesional "1" -- "0..*" ProfesionalServicio
+Servicio "1" -- "0..*" ProfesionalServicio
+ProfesionalController --> ProfesionalModel
+ProfesionalController --> ServicioModel
+ProfesionalModel --> ProfesionalServicio
+ServicioModel --> ProfesionalServicio
+note bottom of ProfesionalServicio
+  PK compuesta: (profesional_id, servicio_id)
+  FK profesional_id -> Profesional.id ON DELETE CASCADE
+  FK servicio_id -> Servicio.id ON DELETE CASCADE
+end note
+@enduml
