@@ -1,0 +1,73 @@
+@startuml Arquitectura_MVC_Guia10
+title Guía de Aprendizaje 10 - Diagrama de Paquetes y Clases (PHP 8.x + PDO)
+skinparam packageStyle rectangle
+
+package "proyecto_mvc" {
+    artifact "index.php\n(Front Controller)" as FrontController
+
+    package "config" {
+        class Database {
+            - {static} instance : ?PDO
+            + {static} getConnection(...) : PDO
+        }
+    }
+
+    package "controllers" {
+        class FormularioController {
+            + cargarPlantilla() : void
+            + traerPaginaController() : void
+        }
+        class PerfilController {
+            + mostrarPerfil() : array
+        }
+    }
+
+    package "models" {
+        class Conexion {
+            - host : string
+            - dbName : string
+            - user : string
+            - password : string
+            - charset : string
+            + conectar() : ?PDO
+        }
+        class Enlaces {
+            + {static} obtenerRutaModulo(enlace : string) : string
+        }
+    }
+
+    package "views" {
+        artifact "template.php" as Template
+        folder "modules" {
+            artifact "nav.php" as Nav
+            artifact "inicio.php" as Inicio
+            artifact "registro.php" as Registro
+            artifact "ingreso.php" as Ingreso
+            artifact "usuarios.php" as Usuarios
+            artifact "perfil.php" as Perfil
+            artifact "salir.php" as Salir
+            artifact "error404.php" as Error404
+        }
+    }
+
+    package "public" {
+        folder "css"
+        folder "js"
+    }
+}
+
+FrontController --> FormularioController : instancia y llama cargarPlantilla()
+FormularioController --> Template : incluye layout base
+Template --> Nav : incluye menú
+Template --> FormularioController : llama traerPaginaController()
+FormularioController ..> Enlaces : invoca estáticamente obtenerRutaModulo()
+PerfilController ..> Conexion : instancia conectar()
+Conexion ..> Database : configuración PDO
+Enlaces ..> Inicio : mapea
+Enlaces ..> Registro : mapea
+Enlaces ..> Ingreso : mapea
+Enlaces ..> Usuarios : mapea
+Enlaces ..> Perfil : mapea
+Enlaces ..> Salir : mapea
+Enlaces ..> Error404 : mapea (fallback)
+@enduml
