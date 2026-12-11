@@ -1,0 +1,33 @@
+INSTRUCCIONES DE DESPLIEGUE LOCAL (XAMPP / PHP 8.x)
+====================================================
+Aprendiz: Juan Guerrero | Ficha: 3317878
+Guía de Aprendizaje 09: Arquitectura MVC en PHP 8.x (Controlador Frontal, Navegación y Lista Blanca)
+
+1. Copia la carpeta 'cursoPHP' completa dentro de la ruta raíz de tu servidor local:
+   C:\xampp\htdocs\
+2. Abre el Panel de Control de XAMPP e inicia el módulo 'Apache'.
+3. Accede desde el navegador al Controlador Frontal (index.php) y prueba las rutas GET:
+   - Inicio (por defecto):        http://localhost/cursoPHP/mvc_proyecto_completo/index.php
+   - Módulo Nosotros:             http://localhost/cursoPHP/mvc_proyecto_completo/index.php?action=nosotros
+   - Módulo Servicios:            http://localhost/cursoPHP/mvc_proyecto_completo/index.php?action=servicios
+   - Módulo Contáctenos:          http://localhost/cursoPHP/mvc_proyecto_completo/index.php?action=contactenos
+   - Prueba Lista Blanca (LFI):   http://localhost/cursoPHP/mvc_proyecto_completo/index.php?action=../config
+     (Redirige automáticamente a inicio.php sin exponer rutas internas del servidor).
+
+4. Estructura Implementada (Ilustración 1 - Numeral 3.3.2):
+   - index.php                         -> Controlador Frontal (único punto de acceso).
+   - controllers/controller.php        -> Clase MVCController (plantilla y captura GET con isset).
+   - models/model.php                  -> Clase EnlacesPaginas (Lista Blanca con match PHP 8.x).
+   - views/template.php                -> Plantilla maestra HTML5.
+   - views/modules/navegacion.php      -> Menú de navegación centralizado.
+   - views/modules/inicio.php          -> Vista módulo Inicio.
+   - views/modules/nosotros.php        -> Vista módulo Nosotros.
+   - views/modules/servicios.php       -> Vista módulo Servicios.
+   - views/modules/contactenos.php     -> Vista módulo Contáctenos.
+
+5. Documento Word Incluido en este ZIP:
+   - Guia09_Aplicando_Patron_MVC_Documentacion_3317878.docx
+     Contiene:
+     * Preguntas de Reflexión Inicial resueltas (Numeral 3.1).
+     * Evaluación Diagnóstica de Contextualización resuelta (Numeral 3.2).
+     * Diagrama de Secuencia del Patrón MVC ante petición GET (Numeral 3.3.1).

@@ -1,0 +1,32 @@
+INSTRUCCIONES DE DESPLIEGUE LOCAL (XAMPP / MySQL / PHP 8.x)
+============================================================
+Aprendiz: Juan Guerrero | Ficha: 3317878
+Guía de Aprendizaje 10: Fundamentos de la Arquitectura MVC, Conexión Segura con PDO y Estructura Base en PHP 8.x
+
+1. Copia la carpeta 'cursoPHP' completa dentro de la ruta raíz de tu servidor local:
+   C:\xampp\htdocs\
+2. Abre el Panel de Control de XAMPP e inicia los módulos 'Apache' y 'MySQL'.
+3. Importa la base de datos en phpMyAdmin (http://localhost/phpmyadmin):
+   - Ejecuta el script SQL: cursoPHP/proyecto_mvc/sql/cursophp_adso.sql
+4. Accede desde el navegador al Front Controller (index.php):
+   - Acceso principal:       http://localhost/cursoPHP/proyecto_mvc/index.php
+   - Módulo Perfil (Ej. 2):  http://localhost/cursoPHP/proyecto_mvc/index.php?action=perfil
+   - Error 404 / LFI test:   http://localhost/cursoPHP/proyecto_mvc/index.php?action=../../etc/passwd
+
+5. Estructura Base Implementada (Gráfica 1 y Talleres Sección 8):
+   - index.php                         -> Front Controller (único punto de entrada).
+   - config/Database.php               -> Conexión PDO estática/singleton.
+   - models/Conexion.php               -> Modelo de conexión PDO con encapsulamiento.
+   - models/Enlaces.php                -> Lista blanca de rutas (incluye 'perfil' y fallback 'error404.php').
+   - controllers/FormularioController.php -> Controlador de plantilla y navegación GET.
+   - controllers/PerfilController.php  -> Controlador del Ejercicio 3 (Etapa 8.3).
+   - views/template.php                -> Plantilla principal HTML5.
+   - views/modules/*.php               -> Vistas modulares (nav, inicio, registro, ingreso, usuarios, perfil, salir, error404).
+   - public/css/estilos.css y js/app.js -> Recursos estáticos frontend.
+   - uml/arquitectura_mvc.puml         -> Diagrama UML de Paquetes y Clases en PlantUML.
+   - sql/cursophp_adso.sql             -> Script SQL de creación de base de datos y tabla de prueba.
+
+6. Documento Word Incluido en este ZIP:
+   - Guia10_MVC_PDO_Estructura_Base_Documentacion_3317878.docx
+     Contiene el Ensayo de Etapa 1 (8.1), Cuadro Comparativo Procedural vs POO/PDO (8.2),
+     Ejercicios 1, 2 y 3 de Apropiación (8.3) y especificación del Reto ADSO (8.4).
